@@ -1,0 +1,4 @@
+# ME docs: WASM VM on ME Hub expects Rust 1.75-1.80 output (no bulk-memory / reference-types).
+[toolchain]
+channel = "1.80.0"
+targets = ["wasm32-unknown-unknown"]

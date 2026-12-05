@@ -1,0 +1,39 @@
+[package]
+name = "beacon-pass"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.80"
+description = "BeaconPass: ME ID event ticketing, signed check-in and attendance rewards on ME Network"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+library = []
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+codegen-units = 1
+panic = "abort"
+overflow-checks = true
+
+[dependencies]
+cosmwasm-std = { version = "1.5", features = ["stargate"] }
+cosmwasm-schema = "1.5"
+cw-storage-plus = "1.2"
+cw2 = "1.1"
+schemars = "0.8"
+serde = { version = "1.0", default-features = false, features = ["derive"] }
+thiserror = "1.0"
+sha2 = { version = "0.10", default-features = false }
+k256 = { version = "0.13", default-features = false, features = ["arithmetic"] }
+
+[dev-dependencies]
+cw-multi-test = "0.20"
+k256 = { version = "0.13", features = ["ecdsa"] }
+sha2 = "0.10"
+base64 = "0.21"
+anyhow = "1"
